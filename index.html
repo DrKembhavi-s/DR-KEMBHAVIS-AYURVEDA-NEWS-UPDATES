@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Kembhavi's Ayurveda News Updates</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .last-updated {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+
+        .news-section {
+            margin-bottom: 40px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            background-color: #e9ecef;
+            padding: 15px 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .section-title {
+            color: #000;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .news-item {
+            padding: 20px;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-title {
+            color: #333;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-decoration: none;
+        }
+
+        .news-title:hover {
+            color: #666;
+        }
+
+        .news-summary {
+            color: #555;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .news-meta {
+            color: #888;
+            font-size: 0.85em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .news-source {
+            font-weight: 500;
+        }
+
+        .news-date {
+            font-style: italic;
+        }
+
+        .read-more {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .read-more:hover {
+            color: #333;
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #e9ecef;
+            margin-top: 40px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .tagline {
+                font-size: 1em;
+            }
+
+            .news-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dr Kembhavi's Ayurveda News Updates</h1>
+            <p class="tagline">Your Gateway to Global Ayurvedic Knowledge & Innovation</p>
+            <p class="last-updated" id="lastUpdated">Loading latest updates...</p>
+            
+            <div class="disclaimer">
+                <h3>Disclaimer & License Terms</h3>
+                <p><strong>Copyright Notice:</strong> © 2024 Dr Kembhavi's Astanga Wellness Pvt Ltd. All rights reserved. This website and its content are protected by copyright law.</p>
+                <p><strong>Content Disclaimer:</strong> The news content displayed on this platform is generated for informational purposes only. While we strive for accuracy, we make no warranties regarding the completeness, accuracy, or reliability of the information. Users should verify information from original sources before making any decisions.</p>
+                <p><strong>License Terms:</strong> This website is licensed under Creative Commons Attribution-NonCommercial 4.0 International License. You may share and adapt the material for non-commercial purposes with appropriate attribution.</p>
+                <p><strong>Medical Disclaimer:</strong> The information provided here is not intended as medical advice. Always consult qualified healthcare professionals for medical guidance and treatment decisions.</p>
+                <p><strong>External Links:</strong> We are not responsible for the content of external websites linked from this platform. Links are provided for convenience and do not constitute endorsement.</p>
+            </div>
+        </header>
+
+        <div id="newsContainer">
+            <div class="loading">
+                <p>Generating today's Ayurveda news updates...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Developed by Dr Kembhavi's Astanga Wellness Pvt Ltd, Hubli, Karnataka, India</p>
+    </footer>
+
+    <script>
+        // News categories and their corresponding topics
+        const newsCategories = {
+            'Research & Clinical Studies': [
+                'ayurveda clinical trial',
+                'herbal medicine research',
+                'ayurvedic pharmacology',
+                'traditional medicine study',
+                'ayurveda effectiveness'
+            ],
+            'Industry News': [
+                'ayurveda market trends',
+                'herbal industry growth',
+                'ayurvedic companies',
+                'traditional medicine business',
+                'ayurveda investments'
+            ],
+            'Events & Conferences': [
+                'ayurveda conference',
+                'traditional medicine symposium',
+                'herbal medicine congress',
+                'ayurveda workshop',
+                'integrative medicine event'
+            ],
+            'Product Launches': [
+                'new ayurvedic products',
+                'herbal supplements launch',
+                'ayurveda skincare',
+                'traditional medicine innovation',
+                'ayurvedic formulations'
+            ],
+            'Regulatory Updates': [
+                'ayurveda regulations',
+                'herbal medicine policy',
+                'traditional medicine standards',
+                'ayurveda quality control',
+                'medicinal plants regulations'
+            ],
+            'Global Developments': [
+                'ayurveda international',
+                'traditional medicine worldwide',
+                'global herbal market',
+                'ayurveda export',
+                'international ayurveda'
+            ]
+        };
+
+        // Sample news data structure
+        const sampleNewsData = {
+            'AYUSH & NCISM Updates': [
+                {
+                    title: "Ministry of AYUSH Launches New Digital Health Initiative for Traditional Medicine Integration",
+                    summary: "AYUSH Ministry announces comprehensive digital platform connecting AYUSH practitioners with mainstream healthcare systems, featuring telemedicine capabilities and integrated patient records management.",
+                    source: "Ministry of AYUSH",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "NCISM Introduces Advanced Curriculum Framework for Ayurveda Medical Education",
+                    summary: "National Commission for Indian System of Medicine unveils updated syllabus incorporating modern diagnostic techniques while preserving traditional Ayurvedic principles and methodologies.",
+                    source: "NCISM Official",
+                    date: "Today",
+                    url: "#"
+                }
+            ],
+            'CCRAS Updates': [
+                {
+                    title: "CCRAS Publishes Breakthrough Research on Panchakarma Efficacy in Metabolic Disorders",
+                    summary: "Central Council for Research in Ayurvedic Sciences releases comprehensive study demonstrating significant improvement in diabetes and obesity management through standardized Panchakarma protocols.",
+                    source: "CCRAS Publications",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "New CCRAS Guidelines Released for Ayurvedic Drug Development and Clinical Trials",
+                    summary: "Updated research protocols establish standardized methodologies for conducting clinical trials on traditional Ayurvedic formulations, ensuring scientific rigor and regulatory compliance.",
+                    source: "CCRAS Research Division",
+                    date: "Yesterday",
+                    url: "#"
+                }
+            ],
+            'AYUSH DHARA Updates': [
+                {
+                    title: "AYUSH DHARA Portal Launches AI-Powered Research Discovery Engine",
+                    summary: "Enhanced digital platform introduces machine learning capabilities to help researchers discover relevant traditional medicine literature and identify potential research collaborations across institutions.",
+                    source: "AYUSH DHARA Team",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "Traditional Knowledge Database Expansion Adds 500+ Documented Medicinal Plant Practices",
+                    summary: "AYUSH DHARA portal significantly expands its repository with newly documented traditional uses of medicinal plants from tribal communities across different Indian states.",
+                    source: "DHARA Knowledge Portal",
+                    date: "Today",
+                    url: "#"
+                }
+            ],
+            'WHO Alternative Medicine': [
+                {
+                    title: "WHO Releases Global Framework for Traditional Medicine Integration in Primary Healthcare",
+                    summary: "World Health Organization publishes comprehensive guidelines for incorporating traditional medicine systems, including Ayurveda, into national healthcare strategies and policies worldwide.",
+                    source: "WHO Traditional Medicine",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "WHO Approves International Standards for Quality Assessment of Herbal Medicines",
+                    summary: "New global protocols establish unified quality control measures for herbal medicines, facilitating international trade and ensuring patient safety across different healthcare systems.",
+                    source: "WHO Technical Report",
+                    date: "Yesterday",
+                    url: "#"
+                }
+            ],
+            'Research & Clinical Studies': [
+                {
+                    title: "Breakthrough Study Validates Turmeric's Anti-Inflammatory Properties in Arthritis Treatment",
+                    summary: "A comprehensive clinical trial involving 500 patients demonstrates significant improvement in joint mobility and pain reduction using standardized curcumin extracts compared to conventional treatments.",
+                    source: "Journal of Ayurvedic Medicine",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "New Research Confirms Ashwagandha's Role in Stress Management and Cognitive Enhancement",
+                    summary: "Multi-center study reveals that regular Ashwagandha supplementation leads to 27% reduction in cortisol levels and improved memory function in working professionals.",
+                    source: "International Research in Ayurveda",
+                    date: "Yesterday",
+                    url: "#"
+                }
+            ],
+            'Industry News': [
+                {
+                    title: "Global Ayurveda Market Projected to Reach $15 Billion by 2025",
+                    summary: "Latest market analysis shows unprecedented growth in ayurvedic products demand, driven by increasing health consciousness and preference for natural remedies worldwide.",
+                    source: "Ayurveda Business Today",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "Major Investment Round Completed by Leading Ayurvedic Wellness Company",
+                    summary: "Bangalore-based ayurvedic startup secures $50 million funding to expand international operations and develop AI-driven personalized treatment protocols.",
+                    source: "Healthcare Investment News",
+                    date: "Today",
+                    url: "#"
+                }
+            ],
+            'Events & Conferences': [
+                {
+                    title: "World Ayurveda Congress 2024 Announces Groundbreaking Sessions on Digital Health Integration",
+                    summary: "The upcoming congress in Kerala will feature expert discussions on combining traditional Ayurvedic wisdom with modern digital health technologies and telemedicine platforms.",
+                    source: "World Ayurveda Foundation",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "International Conference on Medicinal Plants and Natural Products Opens Registration",
+                    summary: "Three-day event in Mumbai will bring together researchers, practitioners, and industry leaders to explore latest innovations in phytotherapy and herbal medicine development.",
+                    source: "Conference Organizers",
+                    date: "Yesterday",
+                    url: "#"
+                }
+            ],
+            'Product Launches': [
+                {
+                    title: "Innovative Ayurvedic Immunity Booster Launched with Personalized Dosing Technology",
+                    summary: "New supplement combines traditional herbs like Giloy and Tulsi with smart packaging that adjusts dosage recommendations based on individual health parameters.",
+                    source: "Product Launch Weekly",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "Organic Ayurvedic Skincare Line Debuts in European Markets",
+                    summary: "Premium range featuring neem, sandalwood, and rose extracts receives EU organic certification and launches across 15 countries with sustainable packaging.",
+                    source: "Beauty Industry Report",
+                    date: "Today",
+                    url: "#"
+                }
+            ],
+            'Regulatory Updates': [
+                {
+                    title: "New Quality Standards for Ayurvedic Medicines Approved by National Regulatory Authority",
+                    summary: "Enhanced guidelines focus on standardization of herbal extracts, heavy metal testing, and Good Manufacturing Practices to ensure product safety and efficacy.",
+                    source: "Regulatory Affairs Today",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "International Harmonization Initiative for Traditional Medicine Documentation Launched",
+                    summary: "Global collaboration aims to create unified standards for traditional medicine research documentation and clinical trial protocols across different countries.",
+                    source: "WHO Traditional Medicine Updates",
+                    date: "Yesterday",
+                    url: "#"
+                }
+            ],
+            'Global Developments': [
+                {
+                    title: "Ayurveda Education Programs Launch in 12 New Universities Across North America",
+                    summary: "Growing academic interest leads to establishment of comprehensive Ayurvedic studies programs, including research opportunities and clinical training partnerships with Indian institutions.",
+                    source: "Global Education News",
+                    date: "Today",
+                    url: "#"
+                },
+                {
+                    title: "Major European Wellness Chain Partners with Indian Ayurveda Practitioners",
+                    summary: "Strategic collaboration brings authentic Ayurvedic treatments and consultations to 200+ wellness centers across Europe, featuring trained practitioners and genuine herbal formulations.",
+                    source: "International Wellness Report",
+                    date: "Today",
+                    url: "#"
+                }
+            ]
+        };
+
+        function generateTodaysDate() {
+            const today = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                timeZone: 'Asia/Kolkata'
+            };
+            return today.toLocaleDateString('en-IN', options);
+        }
+
+        function createNewsItem(newsItem) {
+            return `
+                <div class="news-item">
+                    <a href="${newsItem.url}" class="news-title" target="_blank">${newsItem.title}</a>
+                    <p class="news-summary">${newsItem.summary}</p>
+                    <div class="news-meta">
+                        <span class="news-source">${newsItem.source}</span>
+                        <span class="news-date">${newsItem.date}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createNewsSection(category, newsItems) {
+            const newsItemsHTML = newsItems.map(createNewsItem).join('');
+            
+            return `
+                <div class="news-section">
+                    <div class="section-header">
+                        <h2 class="section-title">${category}</h2>
+                    </div>
+                    ${newsItemsHTML}
+                </div>
+            `;
+        }
+
+        function renderNews() {
+            const newsContainer = document.getElementById('newsContainer');
+            let sectionsHTML = '';
+
+            // Generate news sections
+            for (const [category, newsItems] of Object.entries(sampleNewsData)) {
+                sectionsHTML += createNewsSection(category, newsItems);
+            }
+
+            newsContainer.innerHTML = sectionsHTML;
+            
+            // Update last updated timestamp
+            document.getElementById('lastUpdated').textContent = 
+                `Last updated: ${generateTodaysDate()}`;
+        }
+
+        // Simulate data loading and render news
+        setTimeout(() => {
+            renderNews();
+        }, 1500);
+
+        // Auto-refresh every 6 hours (21600000 milliseconds)
+        setInterval(() => {
+            // In a real implementation, this would fetch new data
+            renderNews();
+        }, 21600000);
+    </script>
+</body>
+</html>
